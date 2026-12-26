@@ -11,6 +11,13 @@
 # Exits 0 with a "No results..." message when nothing matches, 1 on error.
 # Category names may be given with or without the "Category:" prefix.
 
+if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
+  for _b in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+    [ -x "$_b" ] && exec "$_b" "$0" "$@"
+  done
+  echo "wiki-category: Bash 4+ required (found ${BASH_VERSION:-unknown})" >&2
+  exit 1
+fi
 set -euo pipefail
 
 usage() {

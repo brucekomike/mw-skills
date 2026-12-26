@@ -10,6 +10,13 @@
 # The optional second argument sets the maximum number of results (default 10).
 # Exits 0 with a "no results" message when the query matches nothing.
 
+if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
+  for _b in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+    [ -x "$_b" ] && exec "$_b" "$0" "$@"
+  done
+  echo "wiki-search: Bash 4+ required (found ${BASH_VERSION:-unknown})" >&2
+  exit 1
+fi
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then

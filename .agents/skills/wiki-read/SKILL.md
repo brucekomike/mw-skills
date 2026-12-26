@@ -11,8 +11,10 @@ the loaded `SKILL.md` path; do not assume a client-specific variable or the
 current working directory:
 
 ```bash
-bash <skill-directory>/scripts/wiki-read.sh "<page-name>" [limit]
+<skill-directory>/scripts/wiki-read.sh "<page-name>" [limit]
 ```
+
+On Windows, run this script in Git Bash (avoid WSL's `bash.exe`).
 
 Resolve the script path relative to the directory containing this SKILL.md
 using the path information supplied by your agent runtime.
@@ -28,7 +30,7 @@ page is not found or the output is empty, report the error clearly.
 To expand templates and parser functions in a template or module page, run:
 
 ```bash
-bash <skill-directory>/scripts/wiki-parse.sh "Template:Recipe"
+<skill-directory>/scripts/wiki-parse.sh "Template:Recipe"
 ```
 
 This reads the page source and uses MediaWiki's `action=expandtemplates` API,
@@ -37,7 +39,7 @@ including parser functions such as `#dpl`.
 The default wiki is Wikipedia. Set `MW_URL` for a one-off target or select a
 configured profile with `MW_SITE`.
 
-- To query a different wiki, export `MW_URL` inline: `MW_URL="https://www.mediawiki.org/" bash <skill-directory>/scripts/wiki-read.sh "<page-name>"`
+- To query a different wiki, export `MW_URL` inline: `MW_URL="https://www.mediawiki.org/" <skill-directory>/scripts/wiki-read.sh "<page-name>"`
 - `MW_URL` is always a manual override and takes precedence over the selected site's URL.
 - For multiple configured sites, set `MW_SITE=mediawiki`; profiles use `MW_SITE_MEDIAWIKI_URL`, `MW_SITE_MEDIAWIKI_USER`, and `MW_SITE_MEDIAWIKI_PASS`.
 - Persistent config is selected in this order: `$MW_SKILLS_CONFIG`, then `./config.sh`, then `~/.config/mw-skills/config.sh`. (resolved by the shared skill-config loader; a workspace's `.config/.mw-skills.sh` wins over the global file)

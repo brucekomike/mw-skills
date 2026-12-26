@@ -17,8 +17,10 @@ new) before invoking this script. The script overwrites the page; it does not
 merge content.
 
 ```bash
-bash <skill-directory>/scripts/wiki-edit.sh "<page-name>" <content-file> [summary]
+<skill-directory>/scripts/wiki-edit.sh "<page-name>" <content-file> [summary]
 ```
+
+On Windows, run this script in Git Bash (avoid WSL's `bash.exe`).
 
 Resolve the script path relative to the directory containing this SKILL.md
 using the path information supplied by your agent runtime. Do not rely on

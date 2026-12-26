@@ -11,8 +11,10 @@ the loaded `SKILL.md` path; do not assume a client-specific variable or the
 current working directory:
 
 ```bash
-bash <skill-directory>/scripts/wiki-category.sh "<category>" [limit]
+<skill-directory>/scripts/wiki-category.sh "<category>" [limit]
 ```
+
+On Windows, run this script in Git Bash (avoid WSL's `bash.exe`).
 
 Resolve script paths relative to the directory containing this SKILL.md using
 the path information supplied by your agent runtime.
@@ -21,24 +23,24 @@ the path information supplied by your agent runtime.
 
 List pages in a category (default limit 100):
 ```bash
-bash <skill-directory>/scripts/wiki-category.sh "Category:Linux distros" 20
+<skill-directory>/scripts/wiki-category.sh "Category:Linux distros" 20
 # or without the prefix:
-bash <skill-directory>/scripts/wiki-category.sh "Linux distros" 20
+<skill-directory>/scripts/wiki-category.sh "Linux distros" 20
 ```
 
 List subcategories of a category:
 ```bash
-bash <skill-directory>/scripts/wiki-category.sh "Linux distros" --subcategories
+<skill-directory>/scripts/wiki-category.sh "Linux distros" --subcategories
 ```
 
 List pages that belong to BOTH categories (intersection):
 ```bash
-bash <skill-directory>/scripts/wiki-category.sh "Linux distros" --in "Free software"
+<skill-directory>/scripts/wiki-category.sh "Linux distros" --in "Free software"
 ```
 
 Search category titles:
 ```bash
-bash <skill-directory>/scripts/wiki-category.sh --search "Linux" 10
+<skill-directory>/scripts/wiki-category.sh --search "Linux" 10
 ```
 
 ## Notes
@@ -53,10 +55,10 @@ bash <skill-directory>/scripts/wiki-category.sh --search "Linux" 10
 - Intersection mode fetches up to 500 pages per category — it may miss matches
   beyond that cap.
 - If requests time out (the wiki can be slow), retry with a local proxy:
-  `MW_PROXY="http://127.0.0.1:7890" bash <skill-directory>/scripts/wiki-category.sh ...`.
+  `MW_PROXY="http://127.0.0.1:7890" <skill-directory>/scripts/wiki-category.sh ...`.
   Do not use the proxy by default.
 
 If it printed `No results for category: ...`, say so clearly.
 
 The default wiki is Wikipedia. To target another wiki, export `MW_URL` inline:
-`MW_URL="https://ossmedia.cn/" bash <skill-directory>/scripts/wiki-category.sh "Category:..."`.
+`MW_URL="https://ossmedia.cn/" <skill-directory>/scripts/wiki-category.sh "Category:..."`.

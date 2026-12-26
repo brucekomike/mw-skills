@@ -11,8 +11,10 @@ the loaded `SKILL.md` path; do not assume a client-specific variable or the
 current working directory:
 
 ```bash
-bash <skill-directory>/scripts/wiki-search.sh "<query>" [limit]
+<skill-directory>/scripts/wiki-search.sh "<query>" [limit]
 ```
+
+On Windows, run this script in Git Bash (avoid WSL's `bash.exe`).
 
 The skill directory is the parent directory containing this SKILL.md.
 
@@ -29,12 +31,12 @@ Notes:
 
 - Search results with an empty snippet are still valid matches — pull the page to see its content.
 - Titles may be non-ASCII (e.g. Chinese); the script URL-encodes everything, so pass them through as-is.
-- If requests time out (the wiki can be slow), retry with a configured local proxy: `MW_PROXY="http://127.0.0.1:7890" bash <skill-directory>/scripts/wiki-search.sh ...`. Do not use the proxy by default.
+- If requests time out (the wiki can be slow), retry with a configured local proxy: `MW_PROXY="http://127.0.0.1:7890" <skill-directory>/scripts/wiki-search.sh ...`. Do not use the proxy by default.
 
 If it printed `No results for: ...`, say so clearly.
 
 The default wiki is Wikipedia. Set `MW_URL` for a one-off target or select a
 configured profile with `MW_SITE`.
 
-- To search a different wiki, export `MW_URL` inline: `MW_URL="https://www.mediawiki.org/w/" bash <skill-directory>/scripts/wiki-search.sh "<query>"`
+- To search a different wiki, export `MW_URL` inline: `MW_URL="https://www.mediawiki.org/w/" <skill-directory>/scripts/wiki-search.sh "<query>"`
 - Or use a persistent config (first found wins): `$MW_SKILLS_CONFIG`, then `./config.sh`, then `~/.config/mw-skills/config.sh`. (resolved by the shared skill-config loader; a workspace's `.config/.mw-skills.sh` wins over the global file)

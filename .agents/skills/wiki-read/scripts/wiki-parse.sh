@@ -8,6 +8,13 @@
 # action=expandtemplates API, and prints the expanded wikitext. This is useful
 # for inspecting Template: and Module: pages or pages containing DPL queries.
 
+if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
+  for _b in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+    [ -x "$_b" ] && exec "$_b" "$0" "$@"
+  done
+  echo "wiki-parse: Bash 4+ required (found ${BASH_VERSION:-unknown})" >&2
+  exit 1
+fi
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then

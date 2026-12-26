@@ -11,8 +11,10 @@ the loaded `SKILL.md` path; do not assume a client-specific variable or the
 current working directory:
 
 ```bash
-bash <skill-directory>/scripts/wiki-plan.sh "<page-name>" [arg1 arg2 ...]
+<skill-directory>/scripts/wiki-plan.sh "<page-name>" [arg1 arg2 ...]
 ```
+
+On Windows, run this script in Git Bash (avoid WSL's `bash.exe`).
 
 Resolve the script path relative to the directory containing this SKILL.md using
 the path information supplied by your agent runtime.
@@ -33,5 +35,5 @@ Wiki selection: no config is needed. The default value is configured in a
 `config.sh`, but note that the user may give a URL in simple form even
 without the protocol scheme.
 
-- To fetch from a different wiki, export `MW_URL` inline: `MW_URL="https://www.mediawiki.org/" bash <skill-directory>/scripts/wiki-plan.sh "<page-name>"`
+- To fetch from a different wiki, export `MW_URL` inline: `MW_URL="https://www.mediawiki.org/" <skill-directory>/scripts/wiki-plan.sh "<page-name>"`
 - Or use a persistent config (first found wins): `$MW_SKILLS_CONFIG`, then `./config.sh`, then `~/.config/mw-skills/config.sh`. (resolved by the shared skill-config loader; a workspace's `.config/.mw-skills.sh` wins over the global file)
